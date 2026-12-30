@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Hull Id="DeeperAlloyHull" Parent="Hull.Base" Tier="3" WallType="Alloy">
+        <DisplayName Value="Deeper Alloy Hull" />
+        <PrefabSummary>Plastic-composite reinforced alloy hull rated for 2,000 pressure and 2,000 impact armor.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="HullOver" Order="1"><TextureRef Id="BaseTile_HeavyMetal_Dif" /></Sprite>
+        <PhysicsProperties Mass="3" Displacement="6" ImpactArmor="2000" MaxPressure="2000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="2"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <Wall><ThingRef Id="DeeperAlloyWall" /></Wall>
+        <Neighbor><ThingRef Id="DeeperAlloyHullCorner" /></Neighbor>
+        <Grids><Grid X="0" Y="0" /></Grids>
+        <Wreck><SalvageLootTableRef Id="SalvageIronNickel" /></Wreck>
+    </Hull>
+
+    <HullCorner Id="DeeperAlloyHullCorner" Parent="HullCorner.Base" Tier="3" WallType="Alloy">
+        <DisplayName Value="Deeper Alloy Corner" />
+        <PrefabSummary>Composite-reinforced alloy corner rated for 2,000 pressure and 2,000 impact armor.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="HullOver" Order="0"><TextureRef Id="BaseTile_HeavyMetal_Corner_0_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_HeavyMetal_Corner_1_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_HeavyMetal_Corner_2_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_HeavyMetal_Corner_3_Dif" /></Sprite>
+        <PhysicsProperties Mass="1.5" Displacement="3" ImpactArmor="2000" MaxPressure="2000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <Neighbor><ThingRef Id="DeeperAlloyHull" /></Neighbor>
+        <Wreck><SalvageLootTableRef Id="SalvageIronNickel" /></Wreck>
+    </HullCorner>
+
+    <Beam Id="DeeperAlloyBeam" Parent="Beam.Base" Tier="3" WallType="Alloy">
+        <DisplayName Value="Deeper Alloy Beam" />
+        <PrefabSummary>High-tensile composite alloy beam rated for 2,000 pressure and 2,000 impact armor.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1"><TextureRef Id="HeavyMetal_Beam_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.45" Displacement="4" ImpactArmor="2000" MaxPressure="2000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+    </Beam>
+
+    <Wall Id="DeeperAlloyWall" Parent="Wall.Base" WallType="Alloy" Tier="3">
+        <DisplayName Value="Deeper Alloy Wall" />
+        <PrefabSummary>Composite-lined alloy interior wall for extreme-depth compartments.</PrefabSummary>
+        <Sprite MakeVariant="true" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0"><TextureRef Id="Wall_HeavyMetal_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.1" Displacement="0" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+    </Wall>
+
+    <Wall Id="DeeperAlloyWallPorthole" Parent="Wall.Base" WallType="Alloy" Tier="3" IsWindow="true">
+        <DisplayName Value="Deeper Alloy Porthole" />
+        <PrefabSummary>Thick pressure-sealed alloy porthole with polymer reinforcement.</PrefabSummary>
+        <Sprite SizeX="1" SizeY="1" Layer="Walls" Order="0"><TextureRef Id="WallWindow_HeavyMetal_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.1" Displacement="0" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Glass" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <LightSource Name="SkyLight"><Position X="0" Y="0" Z="0" /><Scale X="5" Y="5" Z="1" /><WorldColor a="0.5" /></LightSource>
+    </Wall>
+
+    <Hull Id="DeeperTitaniumHull" Parent="Hull.Base" Tier="4" WallType="Titanium">
+        <DisplayName Value="Deeper Titanium Hull" />
+        <PrefabSummary>Abyssal-grade titanium hull rated for 3,000 pressure and 2,000 impact armor. Built for the deepest trenches.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="HullOver" Order="1"><TextureRef Id="BaseTile_Titanium_Dif" /></Sprite>
+        <PhysicsProperties Mass="4" Displacement="6" ImpactArmor="2000" MaxPressure="3000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <Wall><ThingRef Id="DeeperTitaniumWall" /></Wall>
+        <Neighbor><ThingRef Id="DeeperTitaniumHullCorner" /></Neighbor>
+        <Grids><Grid X="0" Y="0" /></Grids>
+        <Wreck><SalvageLootTableRef Id="SalvageTitaniumOreNickel" /></Wreck>
+    </Hull>
+
+    <HullCorner Id="DeeperTitaniumHullCorner" Parent="HullCorner.Base" Tier="4" WallType="Titanium">
+        <DisplayName Value="Deeper Titanium Corner" />
+        <PrefabSummary>Abyssal-grade titanium corner rated for 3,000 pressure and 2,000 impact armor.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="HullOver" Order="0"><TextureRef Id="BaseTile_Titanium_Corner_0_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_Titanium_Corner_1_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_Titanium_Corner_2_Dif" /></Sprite>
+        <Sprite W="256" H="256" LibraryOnly="true"><TextureRef Id="BaseTile_Titanium_Corner_3_Dif" /></Sprite>
+        <PhysicsProperties Mass="2" Displacement="3" ImpactArmor="2000" MaxPressure="3000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <Neighbor><ThingRef Id="DeeperTitaniumHull" /></Neighbor>
+        <Wreck><SalvageLootTableRef Id="SalvageTitaniumOreNickel" /></Wreck>
+    </HullCorner>
+
+    <Beam Id="DeeperTitaniumBeam" Parent="Beam.Base" Tier="4" WallType="Titanium">
+        <DisplayName Value="Deeper Titanium Beam" />
+        <PrefabSummary>Ultra-rigid titanium structural beam rated for 3,000 pressure and 2,000 impact armor.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1"><TextureRef Id="Titanium_Beam_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.5" Displacement="4" ImpactArmor="2000" MaxPressure="3000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel" />
+    </Beam>
+
+    <Wall Id="DeeperTitaniumWall" Parent="Wall.Base" WallType="Titanium" Tier="4">
+        <DisplayName Value="Deeper Titanium Wall" />
+        <PrefabSummary>Reinforced titanium interior bulkhead for abyssal vessels.</PrefabSummary>
+        <Sprite MakeVariant="true" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0"><TextureRef Id="Wall_Titanium_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.15" Displacement="0" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel" />
+    </Wall>
+
+    <Wall Id="DeeperTitaniumWallPorthole" Parent="Wall.Base" WallType="Titanium" Tier="4" IsWindow="true">
+        <DisplayName Value="Deeper Titanium Porthole" />
+        <PrefabSummary>Abyssal-rated armored viewport capable of withstanding crushing trench pressures.</PrefabSummary>
+        <Sprite SizeX="1" SizeY="1" Layer="Walls" Order="0"><TextureRef Id="WallWindow_Titanium_Dif" /></Sprite>
+        <PhysicsProperties Mass="0.15" Displacement="0" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Glass" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreSilica" />
+        <LightSource Name="SkyLight"><Position X="0" Y="0" Z="0" /><Scale X="5" Y="5" Z="1" /><WorldColor a="0.5" /></LightSource>
+    </Wall>
+</Defs>
+
+

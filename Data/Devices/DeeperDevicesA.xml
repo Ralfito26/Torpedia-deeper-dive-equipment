@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Texture Id="DeeperSingleTurbine_Dif" Path="Textures/DeeperSingleTurbine.png" />
+    <Texture Id="DeeperDoubleTurbine_Dif" Path="Textures/DeeperDoubleTurbine.png" />
+    <Texture Id="DeeperRefrigerator_Dif" Path="Textures/DeeperRefrigerator.png" />
+    <Texture Id="DeeperFabricator_Dif" Path="Textures/DeeperFabricator.png" />
+    <Texture Id="DeeperCraftingBench_Dif" Path="Textures/DeeperCraftingBench.png" />
+
+    <Propulsion Id="DeeperSingleTurbine" Skill="Engineering" Tier="4" Category="Device" WorkSpeed="1">
+        <Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="UseBlocked" /><RotationMode Value="ScaleFlipHorizontal" />
+        <BasePowerUsage Value="3" /><ActivePowerUsage Value="30" /><Thrust Value="6000" />
+        <DisplayName Value="Strong Titan Turbine" />
+        <PrefabSummary>A single-deck titanium water cannon delivering 6,000 thrust on just 30 kW. Turns any submarine into a speed-boat with torpedoes.</PrefabSummary>
+        <Sprite X="512" Y="0" W="1024" H="512" PixelsPerUnit="512" PivotX="0.25" PivotY="0.5" Name="Cover" SunShadow="true" SizeX="2" SizeY="1" Layer="Devices" Order="1"><TextureRef Id="DeeperSingleTurbine_Dif" /></Sprite>
+        <Sprite X="0" Y="0" W="512" H="512" PixelsPerUnit="512" PivotX="1.5" PivotY="0.5" Name="Nozzle" Exterior="true" SunShadow="true" SizeX="1" SizeY="1" Layer="Devices" Order="1"><TextureRef Id="DeeperSingleTurbine_Dif" /></Sprite>
+        <PowerLights><Red X="0.734" Y="0.298" /><Green X="0.956" Y="0.297" /></PowerLights>
+        <Bubbles Id="JetBubbles"><Position X="-1.3" Y="0" Z="0" /><Emission Radius="0.22" /></Bubbles>
+        <ResourceRequirement Quantity="2"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <PhysicsProperties Mass="3.5" Displacement="3" />
+        <GridRules><Require x="0" Flag="Hull" /><Require x="-1" Flag="Outside" /><Forbid x="1" Flag="Hull" /></GridRules>
+        <Sound Activity="Operating" Id="JetEngineOperating"><Position X="1" Y="0" /></Sound>
+        <Sound Activity="Powered" Id="JetEnginePowered"><Position X="1" Y="0" /></Sound>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="3" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" /><InteractCells><Cell X="1" Y="0" /></InteractCells>
+    </Propulsion>
+
+    <Propulsion Id="DeeperDoubleTurbine" Skill="Engineering" Tier="4" Category="Device" WorkSpeed="1">
+        <Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="UseBlocked" /><RotationMode Value="ScaleFlipHorizontal" />
+        <BasePowerUsage Value="8" /><ActivePowerUsage Value="80" /><Thrust Value="18000" />
+        <DisplayName Value="Strongest Titan Turbine" />
+        <PrefabSummary>An absurdly overpowered twin-deck titanium turbine unleashing 18,000 thrust. Strap your crew down before hitting full throttle!</PrefabSummary>
+        <Sprite X="1024" Y="0" W="1536" H="1024" PixelsPerUnit="512" PivotX="0.16667" PivotY="0.25" Name="Cover" SunShadow="true" SizeX="3" SizeY="2" Layer="Devices" Order="1"><TextureRef Id="DeeperDoubleTurbine_Dif" /></Sprite>
+        <Sprite X="0" Y="0" W="1024" H="1024" PixelsPerUnit="512" PivotX="1.25" PivotY="0.25" Name="Nozzle" Exterior="true" SunShadow="true" SizeX="2" SizeY="2" Layer="Devices" Order="1"><TextureRef Id="DeeperDoubleTurbine_Dif" /></Sprite>
+        <PowerLights><Red X="0.873" Y="-0.304" /><Green X="1.096" Y="-0.307" /></PowerLights>
+        <Bubbles Id="JetBubbles"><Position X="-2.2" Y="0.5" Z="0" /><Emission Radius="0.45" /></Bubbles>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="5" Y="2" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="6" Displacement="6" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="8"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="8"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="8"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <GridRules>
+            <Require x="0" y="0" Flag="Hull" /><Require x="0" y="1" Flag="Hull" />
+            <Require x="-1" y="0" Flag="Outside" /><Require x="-2" y="0" Flag="Outside" />
+            <Require x="-1" y="1" Flag="Outside" /><Require x="-2" y="1" Flag="Outside" />
+            <Forbid x="1" y="0" Flag="Hull" /><Forbid x="2" y="0" Flag="Hull" />
+            <Forbid x="1" y="1" Flag="Hull" /><Forbid x="2" y="1" Flag="Hull" />
+        </GridRules>
+        <Flammability CanBurn="false" /><InteractCells><Cell X="1" Y="0" /><Cell X="2" Y="0" /></InteractCells>
+    </Propulsion>
+
+    <Refrigerator Id="DeeperRefrigerator" Tier="4" Category="Device" MaxStorableAmount="16">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="2" /><DisplayName Value="Deeper Cryo Refrigerator" />
+        <PrefabSummary>Keeps 16 stacks of fish and snacks arctic-fresh on a measly 2 kW. Double the food, less than half the electric bill.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperRefrigerator_Dif" /></Sprite>
+        <PowerLights><Red X="0.145" Y="1.36" /><Green X="0.29" Y="1.36" /></PowerLights>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Glass" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <Flammability CanBurn="false" /><InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Refrigerator>
+
+    <ManufacturingDevice Id="DeeperFabricator" Skill="Crafting" Tier="4" Category="Crafting" Process="Crafting" RecipeTier="4" WorkSpeed="2.0" InventorySlots="5">
+        <Window Kind="Crafting" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" />
+        <BasePowerUsage Value="3" /><ActivePowerUsage Value="12" /><DisplayName Value="5D Machining" />
+        <PrefabSummary>Prints items across five dimensions at 2x speed in a compact 2x2 frame. Don't ask what the 4th and 5th dimensions are.</PrefabSummary>
+        <Sprite W="1024" H="1024" PixelsPerUnit="512" PivotX="0.25" PivotY="0.25" SizeX="2" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperFabricator_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="1.221" /><Green X="-0.02" Y="1.221" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0.5" /><Size X="2" Y="2" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="3" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="8"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="SteelScrews" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+        <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </ManufacturingDevice>
+
+    <ManufacturingDevice Id="DeeperCraftingBench" Skill="Crafting" Tier="4" Category="Crafting" Process="Crafting" RecipeTier="2" WorkSpeed="2.0" InventorySlots="4">
+        <Window Kind="Crafting" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" />
+        <BasePowerUsage Value="1" /><ActivePowerUsage Value="6" /><DisplayName Value="Home 3D Print" />
+        <PrefabSummary>Melts plastic spools into Tier 2 gear at 2x speed while sipping just 1 kW. Fits neatly into a 1x2 corner.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperCraftingBench_Dif" /></Sprite>
+        <PowerLights><Red X="-0.35" Y="0.15" /><Green X="-0.22" Y="0.15" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="2" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="SteelScrews" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </ManufacturingDevice>
+</Defs>
+

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Texture Id="DeeperItemChest_Dif" Path="Textures/DeeperItemChest.png" />
+    <Texture Id="DeeperFuelStorage_Dif" Path="Textures/DeeperFuelStorage.png" />
+    <Texture Id="DeeperOreStorage_Dif" Path="Textures/DeeperOreStorage.png" />
+    <Texture Id="DeeperMaterialLocker_Dif" Path="Textures/DeeperMaterialLocker.png" />
+    <Texture Id="DeeperLocker_Dif" Path="Textures/DeeperLocker.png" />
+
+    <Chest Id="DeeperItemChest" Tier="4" Category="Furniture" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
+        <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
+        <StorableType Type="Ore" /><StorableType Type="Barrel" /><StorableType Type="Equipment" /><StorableType Type="Clothing" />
+        <DisplayName Value="Deeper Storage Chest" />
+        <PrefabSummary>Bigger on the inside! Holds 8 stacks of literally anything you cram into it without voiding the warranty.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperItemChest_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperFuelStorage" Tier="4" Category="Furniture" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Fuel" />
+        <DisplayName Value="Deeper Fuel Storage" />
+        <PrefabSummary>An extra-deep fuel box for 8 stacks of spicy rods, coal, and questionable liquids. Smoking strictly discouraged.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperFuelStorage_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperOreStorage" Tier="4" Category="Furniture" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Ore" />
+        <DisplayName Value="Deeper Ore Storage" />
+        <PrefabSummary>Heavy-duty rock box holding 8 stacks of shiny seabed pebbles. Reinforced so it won't fall straight through your floor.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperOreStorage_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperMaterialLocker" Tier="4" Category="Furniture" MaxStorableAmount="24">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="BuildMaterial" />
+        <DisplayName Value="Deeper Material Locker" />
+        <PrefabSummary>24 slots of building materials squeezed into a slim 1x2 rack. Basically an entire hardware store in a broom closet.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperMaterialLocker_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperLocker" Tier="4" Category="Furniture" MaxStorableAmount="24">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
+        <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
+        <StorableType Type="Ore" /><StorableType Type="Barrel" /><StorableType Type="Equipment" /><StorableType Type="Clothing" />
+        <DisplayName Value="Deeper Locker" />
+        <PrefabSummary>Half the width, double the slots! Uses quantum folding technology (mostly just aggressive stacking) to hold 24 items in 1x2 space.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperLocker_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="8"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Chest>
+</Defs>

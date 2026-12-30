@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Texture Id="DeeperOxygenStation_Dif" Path="Textures/DeeperOxygenStation.png" />
+    <Texture Id="DeeperChargingStation_Dif" Path="Textures/DeeperChargingStation.png" />
+    <Texture Id="DeeperFirstAidStation_Dif" Path="Textures/DeeperFirstAidStation.png" />
+    <Texture Id="BarrelOpenerDeeper_Dif" Path="Textures/BarrelOpenerDeeper.png" />
+    <Texture Id="FishinStationDeeper_Dif" Path="Textures/FishinStationDeeper.png" />
+
+    <OxygenStation Id="DeeperOxygenStation" Skill="Engineering" Tier="4" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="2" /><DisplayName Value="Oxygen Station Deeper" />
+        <PrefabSummary>Turbo-charges any diving tank in a tiny 1x1 box using only 2 kW. Breathe deep, save space.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperOxygenStation_Dif" /></Sprite>
+        <PowerLights><Red X="0.19" Y="0.35" /><Green X="0.333" Y="0.35" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="3"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <RefillSpeed Value="160" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </OxygenStation>
+
+    <ChargingStation Id="DeeperChargingStation" Tier="4" Category="Device" Slots="4">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="0" /><DisplayName Value="Charging Station Deeper" />
+        <PrefabSummary>Wall-mounted 1x1 fast-charger for up to 4 scooters and flashlights. Zero standby draw, maximum desk space.</PrefabSummary>
+        <Window Kind="Charging" Show="Selected" />
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperChargingStation_Dif" /></Sprite>
+        <PowerLights><Red X="0.35" Y="-0.09" /><Green X="0.45" Y="-0.09" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <ChargePowerUsage Value="0.5" /><SlotIcon><TextureRef Id="PowerOverlayIcon" /></SlotIcon>
+        <InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </ChargingStation>
+
+    <FirstAidStation Id="DeeperFirstAidStation" Skill="Medicine" Tier="4" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="1" /><DisplayName Value="First Aid Station Deeper" />
+        <PrefabSummary>Slim 1x2 auto-doc loaded with soothing Jellyfish Gel. Patches up shark bites faster on just 1 kW.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperFirstAidStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="0.29" /><Green X="0.0" Y="0.29" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Glass" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Jelly" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <HealingSpeed Value="0.15" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </FirstAidStation>
+
+    <BarrelCrackingBench Id="BarrelOpenerDeeper" Skill="Salvage" Tier="4" Category="Device" WorkSpeed="12">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" />
+        <DisplayName Value="Barrel Opener Deeper" />
+        <PrefabSummary>Pneumatic 1x1 barrel-shredder running at 6x speed with zero power draw. Opens loot barrels before you can say 'splinters'.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="BarrelOpenerDeeper_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="SteelScrews" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </BarrelCrackingBench>
+
+    <FishingStation Id="FishinStationDeeper" Skill="Fishing" Tier="4" Category="Device" MaxStorableAmount="4" OutputSlots="4" WorkSpeed="1">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <Placement Rule="UseBlocked" /><RotationMode Value="ScaleFlipHorizontal" />
+        <DisplayName Value="Long Line Fishing Deeper" />
+        <PrefabSummary>Deep-sea motorized long-line rig reaching twice as deep (16m) with 2x reel speed, 1.5x catch rate, and 4 storage slots.</PrefabSummary>
+        <Grids><Grid X="0" Y="0" /></Grids>
+        <GridRules><Forbid x="0" Flag="Hull" /><Require x="0" y="-1" Flag="Hull" /><Require x="1" Flag="Outside" /></GridRules>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="FishinStationDeeper_Dif" /></Sprite>
+        <Sprite Name="Rod" W="256" H="1024" PivotX="0.47" PivotY="0.02" SizeX="0.55" SizeY="2.2" Layer="Devices" Order="2">
+            <TextureRef Id="FishingRod_Dif" /><Position X="0.1" Y="-0.25" Z="0" />
+        </Sprite>
+        <Balance LineLength="16" LureRadius="12" CatchRadius="0.9" CastSpeed="6" ReelSpeed="5.0" PingInterval="1.2" BiteChance="0.225" />
+        <LineTexture Id="FishingLine_Dif" /><LureTexture Id="FishBait_Dif" /><BaitRef Id="Bait" />
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="SteelScrews" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <ResourceRequirement Quantity="20"><ThingRef Id="Rope" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="false" /><InteractCells SurfaceOnly="true"><Cell X="0" Y="0" /></InteractCells>
+    </FishingStation>
+</Defs>

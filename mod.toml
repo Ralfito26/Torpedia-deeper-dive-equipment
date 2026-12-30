@@ -1,0 +1,13 @@
+id = "deeper-dive-equipment"
+name = "Deeper Dive Equipment"
+version = "1.0.0"
+author = "Ralfito"
+description = "Compact Tier 4 high-tech gear, rapid titanium hatches, furniture-mountable ladders, and extreme-depth Alloy & Titanium hull structures."
+assets = [
+    "Data/Structures/DeeperStorage.xml",
+    "Data/Power/DeeperPower.xml",
+    "Data/Devices/DeeperDevicesA.xml",
+    "Data/Devices/DeeperDevicesB.xml",
+    "Data/Hull/DeeperHull.xml",
+    "Data/Hull/DeeperStructures.xml"
+]

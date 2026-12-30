@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Texture Id="LadderDeeper_Dif" Path="Textures/LadderDeeper.png" />
+    <Texture Id="SideLadderDeeper_Dif" Path="Textures/SideLadderDeeper.png" />
+
+    <AnimationClip Id="DeeperHatchOpen" Duration="0.25" Loop="false">
+        <Track Handle="Door_Top">
+            <Position Sample="Linear">
+                <Key Time="0" />
+                <Key Time="0.25" Y="0.9" />
+            </Position>
+        </Track>
+    </AnimationClip>
+
+    <Hatch Id="DeeperHatch" Parent="Hatch.Base" Tier="4" WallType="Titanium">
+        <DisplayName Value="Deeper Hatch" />
+        <PrefabSummary>Ultra-lightweight rapid-cycling titanium hatch that snaps open and shut twice as fast as standard hatches.</PrefabSummary>
+        <BasePowerUsage Value="1" />
+        <Animation Driver="Transition">
+            <AnimSignalRef Id="Open" />
+            <AnimationClipRef Id="DeeperHatchOpen" />
+        </Animation>
+        <Sprite PixelsPerUnit="1024" BlocksLight="false" WaterBlock="false" SizeX="1" SizeY="1" Layer="Hull" Order="0">
+            <TextureRef Id="Titanium_Hatch_Background_Dif" />
+            <Scale X="1" Y="1" Z="0" />
+        </Sprite>
+        <Sprite X="0" Y="0" W="341" H="1024" PixelsPerUnit="1024" PivotX="0.5" PivotY="0.5" Name="SeaEdgeLeft" BlocksLight="false" Exterior="true" SizeX="0.333" SizeY="1" Layer="Hull" Order="1">
+            <TextureRef Id="Titanium_Hatch_Background_Dif" />
+            <Position X="-0.3335" Y="0" Z="0" />
+        </Sprite>
+        <Sprite X="683" Y="0" W="341" H="1024" PixelsPerUnit="1024" PivotX="0.5" PivotY="0.5" Name="SeaEdgeRight" BlocksLight="false" Exterior="true" SizeX="0.333" SizeY="1" Layer="Hull" Order="1">
+            <TextureRef Id="Titanium_Hatch_Background_Dif" />
+            <Position X="0.3335" Y="0" Z="0" />
+        </Sprite>
+        <Sprite X="341" Y="0" W="342" H="1024" PixelsPerUnit="1024" PivotX="0.5" PivotY="0.5" Name="SeaGap" BlocksLight="false" Exterior="true" SizeX="0.334" SizeY="1" Layer="Hull" Order="1">
+            <TextureRef Id="Titanium_Hatch_Background_Dif" />
+            <Position X="0" Y="0" Z="0" />
+        </Sprite>
+        <Sprite PixelsPerUnit="1024" Name="Door_Top" SizeX="0.328" SizeY="1.024" Layer="Railing" Order="6">
+            <TextureRef Id="Titanium_Hatch_Door_Dif" />
+            <Scale X="1" Y="1" Z="0" />
+        </Sprite>
+        <PhysicsProperties Mass="0.3" Displacement="0" MaxPressure="3000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="3"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel" />
+    </Hatch>
+
+    <Ladder Id="LadderDeeper" Tier="4" Category="Hull" IsHollow="true">
+        <Exclude Rule="Block" />
+        <Exclude Rule="Furniture" />
+        <Exclude Rule="Ladder" />
+        <DisplayName Value="Ladder Steel Deeper" />
+        <PrefabSummary>Heavy-duty Tier 4 steel ladder that can be used to climb up and down levels.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Hull" Order="0">
+            <TextureRef Id="LadderDeeper_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.1" Displacement="1" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Steel" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIron" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0" />
+                <Size X="1" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <Faces>
+            <Face><Grid X="0" Y="0" /><Direction Value="Up" /><IsWalkable Value="true" /></Face>
+        </Faces>
+        <Grids><Grid X="0" Y="0" /></Grids>
+        <Paths>
+            <Path Type="Walk"><Grid X="1" Y="1" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="-1" Y="1" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="-1" Y="-1" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+            <Path Type="Walk"><Grid X="1" Y="-1" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="1" Y="0" /><Direction X="1" Y="0" /></Path>
+            <Path Type="Climb"><Grid X="0" Y="0" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="-1" Y="0" /><Direction X="-1" Y="0" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+        </Paths>
+    </Ladder>
+
+    <Ladder Id="SideLadderDeeper" Tier="4" Category="Hull" IsHollow="true">
+        <Exclude Rule="Block" />
+        <Exclude Rule="Furniture" />
+        <Exclude Rule="Ladder" />
+        <DisplayName Value="Side Ladder Steel Deeper" />
+        <PrefabSummary>Space-saving Tier 4 steel side ladder that can be flipped to face left or right.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Hull" Order="0">
+            <TextureRef Id="SideLadderDeeper_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.1" Displacement="1" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Steel" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIron" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.25" Y="0" />
+                <Size X="0.5" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <RotationMode Value="HorizontalRotate180" />
+        <Faces>
+            <Face><Grid X="0" Y="0" /><Direction Value="Up" /><IsWalkable Value="true" /></Face>
+        </Faces>
+        <Grids><Grid X="0" Y="0" /></Grids>
+        <Paths>
+            <Path Type="Walk"><Grid X="1" Y="1" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="-1" Y="1" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="-1" Y="-1" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+            <Path Type="Walk"><Grid X="1" Y="-1" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="1" Y="0" /><Direction X="1" Y="0" /></Path>
+            <Path Type="Climb"><Grid X="0" Y="0" /><Grid X="0" Y="1" /><Direction X="0" Y="1" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="-1" Y="0" /><Direction X="-1" Y="0" /></Path>
+            <Path Type="Walk"><Grid X="0" Y="0" /><Grid X="0" Y="-1" /><Direction X="0" Y="-1" /></Path>
+        </Paths>
+    </Ladder>
+</Defs>
