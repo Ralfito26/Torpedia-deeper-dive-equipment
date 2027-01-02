@@ -1,12 +1,141 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Deeper Dive Equipment v2.0.0 -->
 <Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
     <Texture Id="DeeperItemChest_Dif" Path="Textures/DeeperItemChest.png" />
     <Texture Id="DeeperFuelStorage_Dif" Path="Textures/DeeperFuelStorage.png" />
     <Texture Id="DeeperOreStorage_Dif" Path="Textures/DeeperOreStorage.png" />
     <Texture Id="DeeperMaterialLocker_Dif" Path="Textures/DeeperMaterialLocker.png" />
     <Texture Id="DeeperLocker_Dif" Path="Textures/DeeperLocker.png" />
+    <Texture Id="DeeperWoodChest_Dif" Path="Textures/DeeperWoodChest.png" />
+    <Texture Id="DeeperWoodFuelStorage_Dif" Path="Textures/DeeperWoodFuelStorage.png" />
+    <Texture Id="DeeperWoodOreStorage_Dif" Path="Textures/DeeperWoodOreStorage.png" />
+    <Texture Id="DeeperWoodMaterialLocker_Dif" Path="Textures/DeeperWoodMaterialLocker.png" />
+    <Texture Id="DeeperWoodLocker_Dif" Path="Textures/DeeperWoodLocker.png" />
+    <Texture Id="DeeperWoodBunkBed_Dif" Path="Textures/DeeperWoodBunkBed.png" />
+    <Texture Id="DeeperWoodBunkBed_Using_Dif" Path="Textures/DeeperWoodBunkBed_Using.png" />
+    <Texture Id="DeeperBunkBed_Dif" Path="Textures/DeeperBunkBed.png" />
+    <Texture Id="DeeperBunkBed_Using_Dif" Path="Textures/DeeperBunkBed_Using.png" />
 
-    <Chest Id="DeeperItemChest" Tier="4" Category="Furniture" MaxStorableAmount="8">
+    <Chest Id="DeeperWoodChest" Tier="2" Category="Furniture" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
+        <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
+        <StorableType Type="Ore" /><StorableType Type="Barrel" /><StorableType Type="Equipment" /><StorableType Type="Clothing" />
+        <DisplayName Value="Deeper Wood Storage Chest" />
+        <PrefabSummary>After weeks of trial and error at sea, old salts discovered that boiling planks in tar and seaweed stretches a chest to 8 full slots.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodChest_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperWoodFuelStorage" Tier="2" Category="Furniture" MaxStorableAmount="6">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Fuel" />
+        <DisplayName Value="Deeper Wood Fuel Storage" />
+        <PrefabSummary>Nobody believed a wooden box could hold 6 stacks of spicy fuelâ€”until someone tried six coats of tar and a wad of wet seaweed.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodFuelStorage_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperWoodOreStorage" Tier="2" Category="Furniture" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Ore" />
+        <DisplayName Value="Deeper Wood Ore Storage" />
+        <PrefabSummary>Stuffed with kelp padding and glued together with pitch-black tar, this timber bin hauls 8 stacks of seabed boulders without a groan.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodOreStorage_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperWoodMaterialLocker" Tier="2" Category="Furniture" MaxStorableAmount="18">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="BuildMaterial" />
+        <DisplayName Value="Deeper Wood Material Locker" />
+        <PrefabSummary>A shipwright's secret passed down after stormy voyages: lash planks with rope, seal every seam in tar and seaweed, and fit 18 stacks inside.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodMaterialLocker_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Chest>
+
+    <Chest Id="DeeperWoodLocker" Tier="2" Category="Furniture" MaxStorableAmount="18">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
+        <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
+        <StorableType Type="Ore" /><StorableType Type="Barrel" /><StorableType Type="Equipment" /><StorableType Type="Clothing" />
+        <DisplayName Value="Deeper Wood Locker" />
+        <PrefabSummary>Smells like a harbor pier after low tide, yet holds 18 stacks of gear in a slim 1x2 frame. Tar and seaweed work wonders.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodLocker_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Chest>
+    <Bed Id="DeeperWoodBunkBed" Tier="2" Category="Furniture" RestRate="1.33">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <RotationMode Value="HorizontalRotate180" />
+        <DisplayName Value="Deeper Wood Bunk Bed" />
+        <PrefabSummary>Hand-lashed timber bunk caulked with tar so the joints never squeak during rough swells. Stackable and surprisingly cozy.</PrefabSummary>
+        <Sprite W="1024" H="512" PixelsPerUnit="512" PivotX="0.25" PivotY="0.5" SizeX="2" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodBunkBed_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0" /><Size X="2" Y="1" /></BoxCollider></Colliders>
+        <MedicalBed>false</MedicalBed>
+        <BedInUse PixelsPerUnit="512" PivotX="0.25" PivotY="0.5"><TextureRef Id="DeeperWoodBunkBed_Using_Dif" /></BedInUse>
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Fabric" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /><Cell X="1" Y="-1" /></InteractCells>
+    </Bed>
+
+    <Bed Id="DeeperBunkBed" Tier="3" Category="Furniture" RestRate="1.43">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <RotationMode Value="HorizontalRotate180" />
+        <DisplayName Value="Deeper Bunk Bed" />
+        <PrefabSummary>Ergonomic alloy-framed bunk bed with deep-sea memory padding. Stackable and restores crew stamina faster.</PrefabSummary>
+        <Sprite W="1024" H="512" PixelsPerUnit="512" PivotX="0.25" PivotY="0.5" SizeX="2" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperBunkBed_Dif" /></Sprite>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0" /><Size X="2" Y="1" /></BoxCollider></Colliders>
+        <MedicalBed>false</MedicalBed>
+        <BedInUse PixelsPerUnit="512" PivotX="0.25" PivotY="0.5"><TextureRef Id="DeeperBunkBed_Using_Dif" /></BedInUse>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="2"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Fabric" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+        <InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /><Cell X="1" Y="-1" /></InteractCells>
+    </Bed>
+
+    <Chest Id="DeeperItemChest" Tier="3" Category="Furniture" MaxStorableAmount="8">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
         <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
         <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
@@ -16,15 +145,15 @@
         <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperItemChest_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
         <Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="IronSheets" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
     </Chest>
 
-    <Chest Id="DeeperFuelStorage" Tier="4" Category="Furniture" MaxStorableAmount="8">
+    <Chest Id="DeeperFuelStorage" Tier="3" Category="Furniture" MaxStorableAmount="8">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
         <StorableType Type="Fuel" />
         <DisplayName Value="Deeper Fuel Storage" />
@@ -32,31 +161,31 @@
         <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperFuelStorage_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
         <Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="IronSheets" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
     </Chest>
 
-    <Chest Id="DeeperOreStorage" Tier="4" Category="Furniture" MaxStorableAmount="8">
+    <Chest Id="DeeperOreStorage" Tier="3" Category="Furniture" MaxStorableAmount="10">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
         <StorableType Type="Ore" />
         <DisplayName Value="Deeper Ore Storage" />
-        <PrefabSummary>Heavy-duty rock box holding 8 stacks of shiny seabed pebbles. Reinforced so it won't fall straight through your floor.</PrefabSummary>
+        <PrefabSummary>Heavy-duty rock box holding 10 stacks of shiny seabed pebbles. Reinforced so it won't fall straight through your floor.</PrefabSummary>
         <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperOreStorage_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
         <Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="IronSheets" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="-1" /></InteractCells>
     </Chest>
 
-    <Chest Id="DeeperMaterialLocker" Tier="4" Category="Furniture" MaxStorableAmount="24">
+    <Chest Id="DeeperMaterialLocker" Tier="3" Category="Furniture" MaxStorableAmount="24">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
         <StorableType Type="BuildMaterial" />
         <DisplayName Value="Deeper Material Locker" />
@@ -64,15 +193,15 @@
         <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperMaterialLocker_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
         <Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="6"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="IronSheets" /></ResourceRequirement>
         <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
     </Chest>
-
-    <Chest Id="DeeperLocker" Tier="4" Category="Furniture" MaxStorableAmount="24">
+	
+    <Chest Id="DeeperLocker" Tier="3" Category="Furniture" MaxStorableAmount="24">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
         <StorableType Type="Supplies" /><StorableType Type="Ammunition" /><StorableType Type="BuildMaterial" />
         <StorableType Type="Fuel" /><StorableType Type="MedicalItem" /><StorableType Type="MissionItem" />
@@ -82,11 +211,12 @@
         <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperLocker_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
         <Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="8"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="8"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="IronSheets" /></ResourceRequirement>
         <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
     </Chest>
 </Defs>
+

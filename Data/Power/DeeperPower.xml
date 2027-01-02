@@ -1,13 +1,86 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Deeper Dive Equipment v2.0.0 -->
 <Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
     <Texture Id="DeeperReactor_Dif" Path="Textures/DeeperReactor.png" />
     <Texture Id="DeeperDieselGenerator_Dif" Path="Textures/DeeperDieselGenerator.png" />
     <Texture Id="DeeperBattery_Dif" Path="Textures/DeeperBattery.png" />
+    <Texture Id="DeeperWoodBatteryTiny_Dif" Path="Textures/DeeperWoodBatteryTiny.png" />
+    <Texture Id="DeeperWoodBatterySmall_Dif" Path="Textures/DeeperWoodBatterySmall.png" />
+    <Texture Id="DeeperWoodDieselGenerator_Dif" Path="Textures/DeeperWoodDieselGenerator.png" />
 
-    <Reactor Id="DeeperReactor" Skill="Engineering" WorkSpeed="1" Tier="4" Category="Device" BasePowerPerTick="400" MaxStorableAmount="4">
+    <Battery Id="DeeperWoodBatteryTiny" Tier="2" Category="Device" MaxCharge="60000">
+        <Window Kind="Battery" Show="Fitted" /><FilledSignalRef Id="Filled" />
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><RotationMode Value="Dual" />
+        <DisplayName Value="Deeper Wood Battery (1x1)" />
+        <PrefabSummary>After long sea trials, tinkerers found that wrapping carbon paste in tar-soaked planks triples a tiny 1x1 cell to 60,000 charge.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodBatteryTiny_Dif" /></Sprite>
+        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.16" SizeY="0.82" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="-0.41" Y="-0.005" Z="0" /><Rotation X="0" Y="0" Z="-90" />
+        </Sprite>
+        <PowerLights><Red X="-0.33" Y="-0.31" /><Green X="-0.22" Y="-0.31" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="0.6" Displacement="0" /><Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="3"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="CarbonPaste" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodCopper" />
+        <Animation Driver="Continuous"><AnimSignalRef Id="Filled" /><AnimationClipRef Id="BatteryFilled" /></Animation>
+        <InteractCells><Cell X="0" Y="-1" /><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="0" Y="1" /></InteractCells>
+    </Battery>
+
+    <Battery Id="DeeperWoodBatterySmall" Tier="2" Category="Device" MaxCharge="180000">
+        <Window Kind="Battery" Show="Fitted" /><FilledSignalRef Id="Filled" />
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><RotationMode Value="Dual" />
+        <DisplayName Value="Deeper Wood Battery (1x2)" />
+        <PrefabSummary>Calked with pitch-black tar and lashed with hemp rope, this tall wooden accumulator stores a hefty 180,000 charge without leaking a drop.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodBatterySmall_Dif" /></Sprite>
+        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.20" SizeY="0.90" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="0.24" Y="0.02" Z="0" />
+        </Sprite>
+        <PowerLights><Red X="-0.15" Y="1.26" /><Green X="0.0" Y="1.26" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1.2" Displacement="0" /><Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="CarbonPaste" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodCopper" />
+        <Animation Driver="Continuous"><AnimSignalRef Id="Filled" /><AnimationClipRef Id="BatteryFilled" /></Animation>
+        <InteractCells><Cell X="0" Y="-1" /><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /><Cell X="-1" Y="1" /><Cell X="0" Y="1" /><Cell X="1" Y="1" /><Cell X="0" Y="2" /></InteractCells>
+    </Battery>
+
+    <DieselEngine Id="DeeperWoodDieselGenerator" Skill="Engineering" WorkSpeed="1" Tier="2" Category="Device" BasePowerPerTick="250" MaxStorableAmount="8">
+        <Window Kind="Storage" Show="Selected" /><OnSignalRef Id="On" /><FlameSignalRef Id="Flame" /><RunningSignalRef Id="Running" />
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <DisplayName Value="Deeper Old Ship Diesel" />
+        <PrefabSummary>After countless rough crossings, mechanics learned that bedding a 2x2 diesel in tar, rope, and seaweed tames the rattle and pushes 250 power with 8 fuel slots. Needs an exhaust pipe above water.</PrefabSummary>
+        <Fuel DurationPerUnit="1200"><ThingRef Id="Fuel" /></Fuel><Fuel DurationPerUnit="400"><ThingRef Id="Oil" /></Fuel>
+        <PhysicsProperties Mass="2" Displacement="0" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="IronSheets" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper10" />
+        <Sprite W="1024" H="1024" PixelsPerUnit="512" PivotX="0.25" PivotY="0.25" SizeX="2" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodDieselGenerator_Dif" /></Sprite>
+        <Sprite Name="Switch Handle" W="209" H="76" PivotX="0.18" PivotY="0.5" SizeX="0.393685" SizeY="0.143158" Layer="Devices" Order="1">
+            <TextureRef Id="SwitchHandle_Dif" /><Position X="-0.2" Y="0.3" Z="0" /><Rotation X="0" Y="0" Z="225" />
+        </Sprite>
+        <Animation Driver="Transition"><AnimSignalRef Id="On" /><AnimationClipRef Id="SwitchHandleOn" /></Animation>
+        <Sound Activity="Off" Id="DieselEngineOff" /><Sound Activity="On" Id="DieselEngineOn" />
+        <Sound Activity="Powered" Id="DieselEngineOperating" /><Sound Activity="PoweredOn" Id="DieselEnginePowerOn" /><Sound Activity="PoweredOff" Id="DieselEnginePowerOff" />
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0.5" /><Size X="2" Y="2" /></BoxCollider></Colliders>
+        <Grids><Grid X="0" Y="0" /><Grid X="1" Y="0" /><Grid X="0" Y="1" /><Grid X="1" Y="1" /></Grids>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </DieselEngine>
+    <Reactor Id="DeeperReactor" Skill="Engineering" WorkSpeed="1" Tier="4" Category="Device" BasePowerPerTick="500" MaxStorableAmount="4">
         <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Exclude Rule="Pathway" />
         <OnSignalRef Id="On" /><DisplayName Value="Supa Dupa Nuclear Reactor" />
-        <PrefabSummary>Pocket-sized 2x2 nuclear fury! Cranks out 400 power per tick while cooled by genuine Jellyfish Gel. Needs no exhaust pipe. Totally safe. Probably.</PrefabSummary>
+        <PrefabSummary>Pocket-sized 2x2 nuclear fury! Cranks out 500 power per tick while cooled by genuine Jellyfish Gel. Needs no exhaust pipe. Totally safe. Probably.</PrefabSummary>
         <Sprite W="1024" H="1024" PixelsPerUnit="512" PivotX="0.25" PivotY="0.25" SizeX="2" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperReactor_Dif" /></Sprite>
         <Sprite Name="Switch Handle" W="209" H="76" PivotX="0.18" PivotY="0.5" SizeX="0.196843" SizeY="0.071579" Layer="Devices" Order="1">
             <TextureRef Id="SwitchHandle_Dif" /><Position X="-0.25" Y="1.32" Z="0" /><Rotation X="0" Y="0" Z="225" />
@@ -29,19 +102,20 @@
         <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
     </Reactor>
 
-    <DieselEngine Id="DeeperDieselGenerator" Skill="Engineering" WorkSpeed="1" Tier="4" Category="Device" BasePowerPerTick="200" MaxStorableAmount="4">
+    <DieselEngine Id="DeeperDieselGenerator" Skill="Engineering" WorkSpeed="1" Tier="3" Category="Device" BasePowerPerTick="350" MaxStorableAmount="4">
         <Window Kind="Storage" Show="Selected" /><OnSignalRef Id="On" /><FlameSignalRef Id="Flame" /><RunningSignalRef Id="Running" />
         <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><DisplayName Value="Backup Diesel Generator" />
-        <PrefabSummary>A slim 1x2 emergency roar-box delivering 200 power when your nuclear reactor takes a coffee break. Still needs an exhaust pipe!</PrefabSummary>
+        <PrefabSummary>A slim 1x2 emergency roar-box delivering 350 power when your nuclear reactor takes a coffee break. Still needs an exhaust pipe!</PrefabSummary>
         <Fuel DurationPerUnit="1200"><ThingRef Id="Fuel" /></Fuel><Fuel DurationPerUnit="400"><ThingRef Id="Oil" /></Fuel>
         <PhysicsProperties Mass="1" Displacement="0" />
-        <ResourceRequirement Quantity="8"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="SteelScrews" /></ResourceRequirement>
         <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
-        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Jelly" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperDieselGenerator_Dif" /></Sprite>
         <Sprite Name="Switch Handle" W="209" H="76" PivotX="0.18" PivotY="0.5" SizeX="0.393685" SizeY="0.143158" Layer="Devices" Order="1">
             <TextureRef Id="SwitchHandle_Dif" /><Position X="-0.2" Y="0.3" Z="0" /><Rotation X="0" Y="0" Z="225" />
@@ -66,14 +140,14 @@
         <PowerLights><Red X="-0.35" Y="1.392" /><Green X="-0.22" Y="1.392" /></PowerLights>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
         <PhysicsProperties Mass="1" Displacement="1" /><Flammability CanBurn="false" />
-        <ResourceRequirement Quantity="6"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Titanium" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Steel" /></ResourceRequirement>
         <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
         <ResourceRequirement Quantity="6"><ThingRef Id="Jelly" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
         <Animation Driver="Continuous"><AnimSignalRef Id="Filled" /><AnimationClipRef Id="BatteryFilled" /></Animation>
         <InteractCells>
             <Cell X="0" Y="-1" /><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" />
@@ -81,3 +155,5 @@
         </InteractCells>
     </Battery>
 </Defs>
+
+

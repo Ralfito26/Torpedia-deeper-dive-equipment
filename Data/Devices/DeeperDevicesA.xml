@@ -1,11 +1,190 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Deeper Dive Equipment v2.0.0 -->
 <Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
     <Texture Id="DeeperSingleTurbine_Dif" Path="Textures/DeeperSingleTurbine.png" />
     <Texture Id="DeeperDoubleTurbine_Dif" Path="Textures/DeeperDoubleTurbine.png" />
     <Texture Id="DeeperRefrigerator_Dif" Path="Textures/DeeperRefrigerator.png" />
-    <Texture Id="DeeperFabricator_Dif" Path="Textures/DeeperFabricator.png" />
-    <Texture Id="DeeperCraftingBench_Dif" Path="Textures/DeeperCraftingBench.png" />
+    <Texture Id="DeeperOxygenStation_Dif" Path="Textures/DeeperOxygenStation.png" />
+    <Texture Id="DeeperChargingStation_Dif" Path="Textures/DeeperChargingStation.png" />
+    <Texture Id="DeeperFirstAidStation_Dif" Path="Textures/DeeperFirstAidStation.png" />
 
+    <!-- Neue Tier 1â€“2 Deeper-Wood Texturen -->
+    <Texture Id="DeeperWoodRefrigerator_Dif" Path="Textures/DeeperWoodRefrigerator.png" />
+    <Texture Id="DeeperWoodOxygenStation_Dif" Path="Textures/DeeperWoodOxygenStation.png" />
+    <Texture Id="DeeperWoodChargingStation_Dif" Path="Textures/DeeperWoodChargingStation.png" />
+    <Texture Id="DeeperWoodFirstAidStation_Dif" Path="Textures/DeeperWoodFirstAidStation.png" />
+
+    <Sail Id="DeeperWoodSail" Skill="Engineering" Tier="1" Category="Device" NoPowerDraw="true" WorkSpeed="1">
+        <Exclude Rule="Devices" /><Exclude Rule="Furniture" /><RotationMode Value="ScaleFlipHorizontal" />
+        <DisplayName Value="Deeper New Sail" />
+        <PrefabSummary>After long sea trials, sailors bleached the canvas bright white and treated the rigging with tar and seaweedâ€”catching triple the wind (450 thrust) with zero fuel.</PrefabSummary>
+        <Thrust Value="450" />
+        <Grids>
+            <Grid X="0" Y="0" /><Grid X="0" Y="1" /><Grid X="0" Y="2" /><Grid X="0" Y="3" /><Grid X="0" Y="4" /><Grid X="0" Y="5" />
+            <Grid X="1" Y="1" /><Grid X="2" Y="1" /><Grid X="3" Y="1" /><Grid X="1" Y="2" /><Grid X="1" Y="3" /><Grid X="1" Y="4" /><Grid X="2" Y="2" />
+        </Grids>
+        <GridRules><Require x="0" y="0" Flag="FrameBelowCell" /></GridRules>
+        <Sprite Name="Canvas" SizeX="3.3125" SizeY="4.1875" Layer="Hull" Order="-2">
+            <TextureRef Id="Sail_Canvas_Dif" /><Color R="1.35" G="1.35" B="1.35" A="1" />
+            <Position X="1.71875" Y="3.15625" Z="0" /><Cloth Pinned="Left Bottom" Depth="1" Ripples="1.5" Taut="0.8" />
+        </Sprite>
+        <Sprite Name="Spars" SizeX="4" SizeY="6" Layer="Hull" Order="-1"><TextureRef Id="Sail_Spars_Dif" /><Position X="1.5" Y="2.5" Z="0" /></Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true"><Offset X="-0.004" Y="2.5" /><Size X="0.196" Y="6" /></BoxCollider>
+            <BoxCollider IsTrigger="true"><Offset X="1.506" Y="0.957" /><Size X="3.965" Y="0.196" /></BoxCollider>
+            <PolyCollider IsTrigger="true"><Offset X="0" Y="0" /><Path><Point X="0.094" Y="5.33" /><Point X="3.446" Y="1.055" /><Point X="0.094" Y="1.055" /></Path></PolyCollider>
+        </Colliders>
+        <PhysicsProperties Mass="1" Displacement="2" />
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Fabric" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <InteractCells SurfaceOnly="true"><Cell X="0" Y="0" /></InteractCells>
+    </Sail>
+
+    <Refrigerator Id="DeeperWoodRefrigerator" Tier="2" Category="Device" MaxStorableAmount="12">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="1" /><DisplayName Value="Deeper Wood Refrigerator" />
+        <PrefabSummary>Insulated with thick layers of tar and damp seaweed, this 1x2 timber icebox keeps 12 stacks of food fresh on just 2 kW.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodRefrigerator_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="1.36" /><Green X="0.05" Y="1.36" /></PowerLights>
+        <PhysicsProperties Mass="1.2" Displacement="1" />
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="2"><ThingRef Id="IronSheets" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Rope" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodIron" />
+        <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Refrigerator>
+
+    <OxygenStation Id="DeeperWoodOxygenStation" Skill="Engineering" Tier="2" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="1" /><DisplayName Value="Oxygen Station Wood Deeper" />
+        <PrefabSummary>Endless tinkering at sea proved that tar-sealed wooden air tanks and seaweed filters refill diving gear at 100 speed using only 1 kW.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodOxygenStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="0.35" /><Green X="0.05" Y="0.35" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="IronSheets" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodIron" />
+        <RefillSpeed Value="100" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </OxygenStation>
+
+    <ChargingStation Id="DeeperWoodChargingStation" Tier="2" Category="Device" Slots="4">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="0" /><DisplayName Value="Charging Station Wood Deeper" />
+        <PrefabSummary>A compact 1x1 timber charging rack insulated with tar and seaweed. Holds 4 tools without leaking a drop of standby power.</PrefabSummary>
+        <Window Kind="Charging" Show="Selected" />
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodChargingStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="-0.3" /><Green X="0.05" Y="-0.3" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="IronSheets" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodIron" />
+        <ChargePowerUsage Value="0.5" /><SlotIcon><TextureRef Id="PowerOverlayIcon" /></SlotIcon>
+        <InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </ChargingStation>
+
+    <FirstAidStation Id="DeeperWoodFirstAidStation" Skill="Medicine" Tier="2" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="0" /><DisplayName Value="First Aid Station Wood Deeper" />
+        <PrefabSummary>Voyage-tested herbalist cabinet stocked with soothing seaweed salves and tar poulticesâ€”heals crew at 0.2 speed in a slim 1x2 footprint.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodFirstAidStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="1.35" /><Green X="0.05" Y="1.35" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <PhysicsProperties Mass="1.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.01" />
+        <ResourceRequirement Quantity="2"><ThingRef Id="Glass" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="IronSheets" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="CopperWire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Tar" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Seaweed" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodIron" />
+        <HealingSpeed Value="0.2" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </FirstAidStation>
+
+    <Refrigerator Id="DeeperRefrigerator" Tier="3" Category="Device" MaxStorableAmount="16">
+        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
+        <BasePowerUsage Value="2" /><DisplayName Value="Deeper Cryo Refrigerator" />
+        <PrefabSummary>Sub-zero storage magic! Keeps 16 stacks of food so fresh the fish almost swim back outâ€”and sips barely any power.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperRefrigerator_Dif" /></Sprite>
+        <PowerLights><Red X="0.145" Y="1.36" /><Green X="0.29" Y="1.36" /></PowerLights>
+        <PhysicsProperties Mass="1" Displacement="1" /><Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Glass" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel10" /><InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
+    </Refrigerator>
+
+    <OxygenStation Id="DeeperOxygenStation" Skill="Engineering" Tier="3" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><BasePowerUsage Value="2" /><DisplayName Value="Oxygen Station Deeper" />
+        <PrefabSummary>Half the size, double the air! Crammed into a tiny 1x1 box that blasts oxygen into tanks at lightning speed (200) without draining your batteries.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperOxygenStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="0.35" /><Green X="0.05" Y="0.35" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders><Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="3"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel10" /><RefillSpeed Value="200" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </OxygenStation>
+
+    <ChargingStation Id="DeeperChargingStation" Tier="3" Category="Device" Slots="4">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" /><BasePowerUsage Value="0" />
+        <DisplayName Value="Charging Station Deeper" />
+        <PrefabSummary>All the charging power of a full rack, shrunk into a neat 1x1 cube! Top up four gadgets at once with zero standby drain.</PrefabSummary>
+        <Window Kind="Charging" Show="Selected" /><Sprite W="512" H="512" PixelsPerUnit="512" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperChargingStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="-0.3" /><Green X="0.05" Y="-0.3" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders><Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="1"><ThingRef Id="Alloys" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel10" /><ChargePowerUsage Value="0.5" /><SlotIcon><TextureRef Id="PowerOverlayIcon" /></SlotIcon><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </ChargingStation>
+
+    <FirstAidStation Id="DeeperFirstAidStation" Skill="Medicine" Tier="3" Category="Device">
+        <Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><BasePowerUsage Value="1" /><DisplayName Value="First Aid Station Deeper" />
+        <PrefabSummary>Slim 1x2 med-bay infused with miracle Jellyfish Gel! Patches up bruised divers four times faster (0.4) while sipping barely 1 power.</PrefabSummary>
+        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperFirstAidStation_Dif" /></Sprite>
+        <PowerLights><Red X="-0.15" Y="1.35" /><Green X="0.05" Y="1.35" /></PowerLights>
+        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders><Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4"><ThingRef Id="Glass" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Wire" /></ResourceRequirement>
+        <ResourceRequirement Quantity="6"><ThingRef Id="Jelly" /></ResourceRequirement>
+        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel10" /><HealingSpeed Value="0.4" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </FirstAidStation>
     <Propulsion Id="DeeperSingleTurbine" Skill="Engineering" Tier="4" Category="Device" WorkSpeed="1">
         <Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="UseBlocked" /><RotationMode Value="ScaleFlipHorizontal" />
         <BasePowerUsage Value="3" /><ActivePowerUsage Value="30" /><Thrust Value="6000" />
@@ -50,65 +229,10 @@
             <Require x="0" y="0" Flag="Hull" /><Require x="0" y="1" Flag="Hull" />
             <Require x="-1" y="0" Flag="Outside" /><Require x="-2" y="0" Flag="Outside" />
             <Require x="-1" y="1" Flag="Outside" /><Require x="-2" y="1" Flag="Outside" />
-            <Forbid x="1" y="0" Flag="Hull" /><Forbid x="2" y="0" Flag="Hull" />
-            <Forbid x="1" y="1" Flag="Hull" /><Forbid x="2" y="1" Flag="Hull" />
+            <Forbid x="1" y="0" Flag="Hull" /><Forbid x="1" y="1" Flag="Hull" />
+            <Forbid x="2" y="0" Flag="Hull" /><Forbid x="2" y="1" Flag="Hull" />
         </GridRules>
         <Flammability CanBurn="false" /><InteractCells><Cell X="1" Y="0" /><Cell X="2" Y="0" /></InteractCells>
     </Propulsion>
-
-    <Refrigerator Id="DeeperRefrigerator" Tier="4" Category="Device" MaxStorableAmount="16">
-        <Window Kind="Storage" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" />
-        <BasePowerUsage Value="2" /><DisplayName Value="Deeper Cryo Refrigerator" />
-        <PrefabSummary>Keeps 16 stacks of fish and snacks arctic-fresh on a measly 2 kW. Double the food, less than half the electric bill.</PrefabSummary>
-        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperRefrigerator_Dif" /></Sprite>
-        <PowerLights><Red X="0.145" Y="1.36" /><Green X="0.29" Y="1.36" /></PowerLights>
-        <PhysicsProperties Mass="1" Displacement="1" />
-        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
-        <ResourceRequirement Quantity="4"><ThingRef Id="AdvancedAlloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Titanium" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Glass" /></ResourceRequirement>
-        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
-        <ResourceRequirement Quantity="3"><ThingRef Id="Wire" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
-        <Flammability CanBurn="false" /><InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
-    </Refrigerator>
-
-    <ManufacturingDevice Id="DeeperFabricator" Skill="Crafting" Tier="4" Category="Crafting" Process="Crafting" RecipeTier="4" WorkSpeed="2.0" InventorySlots="5">
-        <Window Kind="Crafting" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" />
-        <BasePowerUsage Value="3" /><ActivePowerUsage Value="12" /><DisplayName Value="5D Machining" />
-        <PrefabSummary>Prints items across five dimensions at 2x speed in a compact 2x2 frame. Don't ask what the 4th and 5th dimensions are.</PrefabSummary>
-        <Sprite W="1024" H="1024" PixelsPerUnit="512" PivotX="0.25" PivotY="0.25" SizeX="2" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperFabricator_Dif" /></Sprite>
-        <PowerLights><Red X="-0.15" Y="1.221" /><Green X="-0.02" Y="1.221" /></PowerLights>
-        <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0.5" /><Size X="2" Y="2" /></BoxCollider></Colliders>
-        <PhysicsProperties Mass="1" Displacement="3" />
-        <ResourceRequirement Quantity="6"><ThingRef Id="Alloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="8"><ThingRef Id="Steel" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="SteelScrews" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
-        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageIronNickel" />
-        <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
-    </ManufacturingDevice>
-
-    <ManufacturingDevice Id="DeeperCraftingBench" Skill="Crafting" Tier="4" Category="Crafting" Process="Crafting" RecipeTier="2" WorkSpeed="2.0" InventorySlots="4">
-        <Window Kind="Crafting" Show="Selected" /><Exclude Rule="Block" /><Exclude Rule="Devices" /><Exclude Rule="Furniture" /><Placement Rule="FrameBelow" />
-        <BasePowerUsage Value="1" /><ActivePowerUsage Value="6" /><DisplayName Value="Home 3D Print" />
-        <PrefabSummary>Melts plastic spools into Tier 2 gear at 2x speed while sipping just 1 kW. Fits neatly into a 1x2 corner.</PrefabSummary>
-        <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Furniture" Order="0"><TextureRef Id="DeeperCraftingBench_Dif" /></Sprite>
-        <PowerLights><Red X="-0.35" Y="0.15" /><Green X="-0.22" Y="0.15" /></PowerLights>
-        <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
-        <PhysicsProperties Mass="1" Displacement="2" />
-        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="4"><ThingRef Id="Alloys" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
-        <ResourceRequirement Quantity="2"><ThingRef Id="SteelScrews" /></ResourceRequirement>
-        <ResourceRequirement Quantity="6"><ThingRef Id="Plastic" /></ResourceRequirement>
-        <ResourceRequirement Quantity="1"><ThingRef Id="Computer" /></ResourceRequirement>
-        <ResourceRequirement Quantity="6"><ThingRef Id="Wire" /></ResourceRequirement>
-        <SalvageLootTableRef Id="SalvageIronCopper" />
-        <Flammability CanBurn="false" /><InteractCells><Cell X="0" Y="0" /></InteractCells>
-    </ManufacturingDevice>
 </Defs>
 
