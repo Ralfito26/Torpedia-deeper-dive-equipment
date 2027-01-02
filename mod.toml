@@ -1,8 +1,8 @@
 id = "deeper-dive-equipment"
 name = "Deeper Dive Equipment"
-version = "1.0.0"
+version = "2.0.0"
 author = "Ralfito"
-description = "Compact Tier 4 high-tech gear, rapid titanium hatches, furniture-mountable ladders, and extreme-depth Alloy & Titanium hull structures."
+description = "v2.0.0 Overhaul lvl 3-4 and Extension lvl 1-2 items: adds a complete Level 1-2 Deeper Wooden early-game series alongside rebalanced Tier 3-4 deeper high-tech equipment."
 assets = [
     "Data/Structures/DeeperStorage.xml",
     "Data/Power/DeeperPower.xml",
