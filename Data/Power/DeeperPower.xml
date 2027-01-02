@@ -14,7 +14,7 @@
         <DisplayName Value="Deeper Wood Battery (1x1)" />
         <PrefabSummary>After long sea trials, tinkerers found that wrapping carbon paste in tar-soaked planks triples a tiny 1x1 cell to 60,000 charge.</PrefabSummary>
         <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodBatteryTiny_Dif" /></Sprite>
-        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.16" SizeY="0.82" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="-0.41" Y="-0.005" Z="0" /><Rotation X="0" Y="0" Z="-90" />
+        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.16" SizeY="0.82" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="-0.41" Y="0.075" Z="0" /><Rotation X="0" Y="0" Z="-90" />
         </Sprite>
         <PowerLights><Red X="-0.33" Y="-0.31" /><Green X="-0.22" Y="-0.31" /></PowerLights>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0" /><Size X="1" Y="1" /></BoxCollider></Colliders>
@@ -35,7 +35,7 @@
         <DisplayName Value="Deeper Wood Battery (1x2)" />
         <PrefabSummary>Calked with pitch-black tar and lashed with hemp rope, this tall wooden accumulator stores a hefty 180,000 charge without leaking a drop.</PrefabSummary>
         <Sprite W="512" H="1024" PixelsPerUnit="512" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0"><TextureRef Id="DeeperWoodBatterySmall_Dif" /></Sprite>
-        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.20" SizeY="0.90" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="0.24" Y="0.02" Z="0" />
+        <Sprite W="64" H="256" PivotX="0.5" PivotY="0" Name="Gauge" SizeX="0.17" SizeY="0.98" Layer="Devices" Order="1"><TextureRef Id="Battery_Bar_Dif" /><Scale X="1" Y="1" Z="0" /><Position X="0.23" Y="-0.04" Z="0" />
         </Sprite>
         <PowerLights><Red X="-0.15" Y="1.26" /><Green X="0.0" Y="1.26" /></PowerLights>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0" Y="0.5" /><Size X="1" Y="2" /></BoxCollider></Colliders>
@@ -155,5 +155,6 @@
         </InteractCells>
     </Battery>
 </Defs>
+
 
 

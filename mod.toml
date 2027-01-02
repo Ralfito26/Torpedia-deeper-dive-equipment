@@ -1,8 +1,8 @@
-id = "deeper-dive-equipment"
+﻿id = "deeper-dive-equipment"
 name = "Deeper Dive Equipment"
-version = "2.0.0"
+version = "2.1.0"
 author = "Ralfito"
-description = "v2.0.0 Overhaul lvl 3-4 and Extension lvl 1-2 items: adds a complete Level 1-2 Deeper Wooden early-game series alongside rebalanced Tier 3-4 deeper high-tech equipment."
+description = "v2.1.0 Overhaul lvl 3-4 and Extension lvl 1-2 items: adds a complete Level 1-2 Deeper Wooden early-game series alongside rebalanced Tier 3-4 deeper high-tech equipment, custom sleeping blankets, and centered battery gauges."
 assets = [
     "Data/Structures/DeeperStorage.xml",
     "Data/Power/DeeperPower.xml",

@@ -1,4 +1,22 @@
 ================================================================================
+  DEEPER DIVE EQUIPMENT (v2.1.0) - Overhaul lvl 3-4 & Extension lvl 1-2 Items
+================================================================================
+
+Author:  Ralfito (with Google Gemini & Banana ;)
+Version: 2.1.0
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+--------------------------------------------------------------------------------
+  WHAT'S NEW IN v2.1.0 (SLEEPING BLANKETS & GAUGE POLISH)
+--------------------------------------------------------------------------------
+* Custom Sleeping Blanket Sprites: Added dedicated in-use blanket graphics for
+  Deeper Wood Bunk Bed and Deeper Bunk Bed so sleeping crew members rest tucked
+  cleanly under the covers.
+* Battery Gauge Alignment: Centered the charge level bars on the metal gauge
+  plates of both Deeper Wood Batteries (1x1 and 1x2).
+
+
+================================================================================
   DEEPER DIVE EQUIPMENT (v2.0.0) - Overhaul lvl 3-4 & Extension lvl 1-2 Items
 ================================================================================
 

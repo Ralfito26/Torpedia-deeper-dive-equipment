@@ -107,7 +107,7 @@
         <Sprite W="1024" H="512" PixelsPerUnit="512" PivotX="0.25" PivotY="0.5" SizeX="2" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperWoodBunkBed_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0" /><Size X="2" Y="1" /></BoxCollider></Colliders>
         <MedicalBed>false</MedicalBed>
-        <BedInUse PixelsPerUnit="512" PivotX="0.25" PivotY="0.5"><TextureRef Id="DeeperWoodBunkBed_Using_Dif" /></BedInUse>
+        <BedInUse PixelsPerUnit="512" PivotX="0.21" PivotY="0.2"><TextureRef Id="DeeperWoodBunkBed_Using_Dif" /></BedInUse>
         <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01" />
         <ResourceRequirement Quantity="6"><ThingRef Id="Plank" /></ResourceRequirement>
         <ResourceRequirement Quantity="4"><ThingRef Id="Rope" /></ResourceRequirement>
@@ -125,7 +125,7 @@
         <Sprite W="1024" H="512" PixelsPerUnit="512" PivotX="0.25" PivotY="0.5" SizeX="2" SizeY="1" Layer="Furniture" Order="0"><TextureRef Id="DeeperBunkBed_Dif" /></Sprite>
         <Colliders><BoxCollider IsTrigger="true"><Offset X="0.5" Y="0" /><Size X="2" Y="1" /></BoxCollider></Colliders>
         <MedicalBed>false</MedicalBed>
-        <BedInUse PixelsPerUnit="512" PivotX="0.25" PivotY="0.5"><TextureRef Id="DeeperBunkBed_Using_Dif" /></BedInUse>
+        <BedInUse PixelsPerUnit="512" PivotX="0.21" PivotY="0.2"><TextureRef Id="DeeperBunkBed_Using_Dif" /></BedInUse>
         <Flammability CanBurn="false" />
         <ResourceRequirement Quantity="2"><ThingRef Id="Alloys" /></ResourceRequirement>
         <ResourceRequirement Quantity="2"><ThingRef Id="Steel" /></ResourceRequirement>
@@ -219,4 +219,5 @@
         <InteractCells><Cell X="-1" Y="0" /><Cell X="0" Y="0" /><Cell X="1" Y="0" /></InteractCells>
     </Chest>
 </Defs>
+
 
